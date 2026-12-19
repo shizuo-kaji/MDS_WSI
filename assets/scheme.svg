@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="100%" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Outer background card -->
+  <rect x="4" y="4" width="972" height="392" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="490" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">
+    WSI-Based Morphological Assessment of cMDS (Kaji et al., Leukemia Research 2025)
+  </text>
+
+  <!-- Stage 1: WSI & Clinical Input -->
+  <rect x="22" y="56" width="192" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="118" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">1. Patient WSI &amp; Blood</text>
+
+  <!-- WSI + 5 crops icon -->
+  <rect x="46" y="96" width="144" height="72" rx="6" fill="#f1e8ef" stroke="#94a3b8"/>
+  <rect x="56" y="106" width="28" height="20" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="92" y="114" width="28" height="20" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="136" y="104" width="28" height="20" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="70" y="138" width="28" height="20" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="122" y="136" width="28" height="20" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+
+  <text x="118" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">5 Field Crops at 40x / WSI</text>
+  <text x="118" y="205" text-anchor="middle" font-size="10.5" fill="#475669">(1920x1088 -&gt; resized 640x362)</text>
+  <text x="118" y="224" text-anchor="middle" font-size="10.5" fill="#64748b">cMDS (G-banding+) vs Normal</text>
+
+  <rect x="40" y="246" width="156" height="62" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="118" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Optional Clinical Input</text>
+  <text x="118" y="286" text-anchor="middle" font-size="11" fill="#78350f">Anemia Flag (0 / 1)</text>
+  <text x="118" y="301" text-anchor="middle" font-size="10" fill="#92400e">(Hemoglobin &lt; 10 g/dL)</text>
+
+  <!-- Arrows Stage 1 -> Stage 2 -->
+  <path d="M 214 140 L 246 104" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 214 150 L 246 190" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 214 160 L 246 276" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Disentangled Input Modalities -->
+  <rect x="250" y="56" width="236" height="270" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="368" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2. Feature Disentanglement</text>
+
+  <!-- Modality A: RGB -->
+  <rect x="266" y="92" width="204" height="58" rx="7" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3"/>
+  <text x="368" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">RGB Color Field (AI_RGB)</text>
+  <text x="368" y="131" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Color + texture + cell shapes</text>
+
+  <!-- Modality B: RBC Mask -->
+  <rect x="266" y="162" width="204" height="66" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="368" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">RBC Binary Mask (AI_RBC)</text>
+  <text x="368" y="200" text-anchor="middle" font-size="10.5" fill="#b91c1c">U-Net B-channel: RBC contours only</text>
+  <text x="368" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Best accuracy &amp; AUC (+anemia)</text>
+
+  <!-- Modality C: NC Mask -->
+  <rect x="266" y="240" width="204" height="66" rx="7" fill="#ecfdf5" stroke="#34d399" stroke-width="1.3"/>
+  <text x="368" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Nucleated + Nuclei Mask (AI_NC)</text>
+  <text x="368" y="278" text-anchor="middle" font-size="10.5" fill="#047857">U-Net R+G channels (2-ch contour)</text>
+  <text x="368" y="294" text-anchor="middle" font-size="10" fill="#059669">Segmented via U-Net (EfficientNet-B0)</text>
+
+  <!-- Arrows Stage 2 -> Stage 3 -->
+  <path d="M 486 160 L 518 160" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Classifier + Anemia Fusion -->
+  <rect x="522" y="56" width="218" height="270" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="631" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">3. Classifier &amp; Fusion</text>
+
+  <rect x="538" y="96" width="186" height="68" rx="7" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.2"/>
+  <text x="631" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">EfficientNet-B0 (ImageNet)</text>
+  <text x="631" y="136" text-anchor="middle" font-size="10.5" fill="#5b21b6">Update BatchNorm + FC layers</text>
+  <text x="631" y="152" text-anchor="middle" font-size="10" fill="#6d28d9">(or Swin-S Transformer ablation)</text>
+
+  <rect x="538" y="178" width="186" height="54" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="631" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Concatenate Anemia Flag</text>
+  <text x="631" y="217" text-anchor="middle" font-size="10.5" fill="#78350f">Appended to feature vector (+anemia)</text>
+
+  <rect x="538" y="244" width="186" height="66" rx="7" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="631" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">Dual FC Heads (BCE Loss)</text>
+  <text x="631" y="281" text-anchor="middle" font-size="10.5" fill="#334155">SGD + Cosine LR (600 sweeps)</text>
+  <text x="631" y="297" text-anchor="middle" font-size="10" fill="#64748b">Fat-droplet ellipse &amp; crop augment</text>
+
+  <!-- Continuous Anemia covariate route from Stage 1 bottom into Stage 3 fusion -->
+  <path d="M 118 308 L 118 356 L 504 356 L 504 205 L 536 205" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow-amber)"/>
+  <rect x="200" y="343" width="230" height="26" rx="13" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="315" y="360" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">
+    Anemia covariate route (+anemia models)
+  </text>
+
+  <!-- Arrow Stage 3 -> Stage 4 -->
+  <path d="M 740 190 L 770 190" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Hierarchical Voting & Evaluation -->
+  <rect x="774" y="56" width="184" height="270" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="866" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">4. Patient Aggregation</text>
+
+  <rect x="790" y="98" width="152" height="58" rx="7" fill="#dcfce7" stroke="#4ade80" stroke-width="1"/>
+  <text x="866" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Sliding-Window Patches</text>
+  <text x="866" y="138" text-anchor="middle" font-size="10.5" fill="#15803d">Mean score per field image</text>
+
+  <path d="M 866 156 L 866 172" stroke="#15803d" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="790" y="174" width="152" height="58" rx="7" fill="#dcfce7" stroke="#4ade80" stroke-width="1"/>
+  <text x="866" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">5 Fields per Patient</text>
+  <text x="866" y="214" text-anchor="middle" font-size="10.5" fill="#15803d">Median score across 5 views</text>
+
+  <path d="M 866 232 L 866 248" stroke="#15803d" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="790" y="250" width="152" height="62" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="866" y="271" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">cMDS Prediction</text>
+  <text x="866" y="288" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">Score &gt; 0.5 =&gt; cMDS</text>
+  <text x="866" y="303" text-anchor="middle" font-size="10" fill="#15803d">3-fold CV x 20 trials</text>
+</svg>

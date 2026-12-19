@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mds-wsi"
+version = "1.1.0"
+description = "PyTorch companion package for 'Deep learning-based morphological assessment of myelodysplastic syndrome on bone marrow smears' (Leukemia Research, 2025)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Shizuo Kaji", email = "shizuo.kaji@gmail.com" },
+    { name = "Hiroki Kawai" },
+]
+keywords = [
+    "myelodysplastic-syndrome",
+    "whole-slide-imaging",
+    "red-blood-cells",
+    "bone-marrow-smear",
+    "deep-learning",
+    "pytorch",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "Pillow>=10.0",
+    "scikit-learn>=1.3",
+    "scikit-image>=0.21",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "torch>=2.1",
+    "torchvision>=0.16",
+]
+
+[project.optional-dependencies]
+extra = [
+    "timm>=0.9",
+    "segmentation-models-pytorch>=0.3.3",
+    "grad-cam>=1.5.0",
+    "statannotations>=0.6",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+mds-wsi = "mds_wsi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/shizuo-kaji/MDS_WSI"
+Paper = "https://doi.org/10.1016/j.leukres.2025.107923"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
