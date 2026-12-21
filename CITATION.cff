@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software in academic work, please cite the paper below."
+type: software
+title: "MDS_WSI"
+authors:
+  - family-names: Kaji
+    given-names: Shizuo
+    orcid: "https://orcid.org/0000-0002-7856-6536"
+license: MIT
+repository-code: "https://github.com/shizuo-kaji/MDS_WSI"
+preferred-citation:
+  type: article
+  title: "Deep learning-based morphological assessment of myelodysplastic syndrome on bone marrow smears"
+  authors:
+    - family-names: Kaji
+      given-names: Shizuo
+      orcid: "https://orcid.org/0000-0002-7856-6536"
+    - family-names: Kawai
+      given-names: Hiroki
+    - family-names: Shimbo
+      given-names: Kei
+    - family-names: Maeda
+      given-names: Tomoya
+    - family-names: Matsuda
+      given-names: Akira
+    - family-names: Mori
+      given-names: Jinichi
+  journal: "Leukemia Research"
+  volume: 157
+  start: "107923"
+  year: 2025
+  doi: "10.1016/j.leukres.2025.107923"
