@@ -1,18 +1,23 @@
 # MDS_WSI: Morphological Assessment of MDS on Whole Slide Images
 
+> **Interactive Web Demo:** https://shizuo-kaji.github.io/MDS_WSI/  
+> Zero-build ES2022 companion page featuring the disentangled 3-channel mask pipeline, 5-field hierarchical patient voting, and an in-browser synthetic morphological-feature logistic regression demo (Newton-Raphson IRLS, ROC/DeLong test, and anemia-stratified metrics; bilingual EN / 日本語). All web demo data are 100% synthetic — no clinical WSI images or patient records are included.
+
 PyTorch companion code for:
 
 > **Deep learning-based morphological assessment of myelodysplastic syndrome on bone marrow smears**  
 > Shizuo Kaji, Hiroki Kawai, Kei Shimbo, Tomoya Maeda, Akira Matsuda & Jinichi Mori  
 > *Leukemia Research* **157**, 107923 (2025) — https://doi.org/10.1016/j.leukres.2025.107923
 
-*(For our earlier single-cell dysplasia grading study, see [`shizuo-kaji/MyelodysplasticSyndrome`](https://github.com/shizuo-kaji/MyelodysplasticSyndrome).)*
+*(For our earlier single-cell dysplasia grading study, see [`shizuo-kaji/MyelodysplasticSyndrome`](https://github.com/shizuo-kaji/MyelodysplasticSyndrome) and its [Web Demo](https://shizuo-kaji.github.io/MyelodysplasticSyndrome/).)*
 
 ---
 
 ## Method Overview
 
-![MDS_WSI Pipeline Scheme](assets/scheme.svg)
+![MDS_WSI Pipeline Scheme](docs/assets/scheme.svg)
+
+*(The original pipeline figure is also preserved at [`assets/scheme.svg`](assets/scheme.svg).)*
 
 To uncover objective morphological features of **cytogenetically defined MDS (cMDS)** without relying on subjective dysplasia annotations, this pipeline disentangles cellular color/texture from contour and spatial distribution using segmented binary masks:
 
@@ -100,4 +105,4 @@ Kaji, S., Kawai, H., Shimbo, K., Maeda, T., Matsuda, A., & Mori, J. Deep learnin
 
 ## Acknowledgments & License
 
-The organization and modular refactoring of this repository were assisted by Google Gemini. Released under the [MIT License](LICENSE).
+The organization, modular refactoring, and interactive GitHub Pages companion overview of this repository were assisted by Google Gemini and Claude. Released under the [MIT License](LICENSE).
