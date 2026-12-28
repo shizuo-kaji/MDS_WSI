@@ -106,8 +106,9 @@ def generate_synthetic_wsi_cohort(
     for idx in range(num_patients):
         pid = f"S{1001 + idx}"
         is_cmds = bool(idx % 2 == 1)
+        class_idx = idx // 2
         # Higher anemia prevalence in cMDS (~75%) vs Normal (~25%), mirroring Table 2 of the paper
-        is_anemic = bool((idx % 4 != 0) if is_cmds else (idx % 4 == 0))
+        is_anemic = bool((class_idx % 4 != 1) if is_cmds else (class_idx % 4 == 1))
         age = int(rng.integers(58, 88))
 
         patients.append({

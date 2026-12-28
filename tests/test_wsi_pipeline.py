@@ -161,3 +161,45 @@ def test_end_to_end_wsi_cli(tmp_path: Path) -> None:
         "--image-dir", str(paths["rgb_dir"]),
         "--output-dir", str(tmp_path / "hsv_masks"),
     ]) == 0
+
+
+def test_synthetic_cohort_anemia_prevalence(tmp_path: Path) -> None:
+    paths = generate_synthetic_wsi_cohort(
+        tmp_path / "prev16",
+        num_patients=16,
+        views_per_patient=1,
+        width=160,
+        height=160,
+        seed=0,
+    )
+    df = pd.read_csv(paths["patients_csv"])
+    cmds = df[df["MDS"] == 1]
+    normal = df[df["MDS"] == 0]
+    assert len(cmds) == 8
+    assert len(normal) == 8
+    assert np.isclose(cmds["anemia"].mean(), 0.75)
+    assert np.isclose(normal["anemia"].mean(), 0.25)
+
+    paths_min = generate_synthetic_wsi_cohort(
+        tmp_path / "prev6",
+        num_patients=6,
+        views_per_patient=1,
+        width=160,
+        height=160,
+        seed=0,
+    )
+    df_min = pd.read_csv(paths_min["patients_csv"])
+    assert set(df_min[df_min["MDS"] == 1]["anemia"]) == {0, 1}
+    assert set(df_min[df_min["MDS"] == 0]["anemia"]) == {0, 1}
+
+    paths_odd = generate_synthetic_wsi_cohort(
+        tmp_path / "prev11",
+        num_patients=11,
+        views_per_patient=1,
+        width=160,
+        height=160,
+        seed=0,
+    )
+    df_odd = pd.read_csv(paths_odd["patients_csv"])
+    assert set(df_odd[df_odd["MDS"] == 1]["anemia"]) == {0, 1}
+    assert set(df_odd[df_odd["MDS"] == 0]["anemia"]) == {0, 1}
